@@ -1,0 +1,22 @@
+name: README links
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in README
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn is excluded on purpose: it answers every automated
+          # request with HTTP 999 (bot block) even when the profile is up.
+          # That link is verified manually instead.
+          args: --no-progress --exclude "linkedin\.com" README.md
+          fail: true
